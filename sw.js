@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you deploy a new index.html.
-const VERSION = 'tasbeeh-v6';
+const VERSION = 'tasbeeh-v7';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
