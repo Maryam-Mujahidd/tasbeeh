@@ -54,6 +54,14 @@ nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid v
 .dhikr{text-align:center;padding:6px 0 0}
 .dhikr .ar{font-family:Amiri,serif;font-size:clamp(24px,7vw,30px);line-height:1.6;margin:0;text-wrap:balance}
 .dhikr .en{color:var(--soft);font-size:13px;margin:0}
+/* long dhikr / dua: fixed-height scroll box so the counter never moves */
+.dhikr .ar.long{font-size:clamp(19px,5.2vw,22px);line-height:1.95;max-height:calc(1.95em * 4);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 8px;scrollbar-width:thin;text-wrap:pretty}
+.dhikr .ar.long.fb{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.dhikr .ar.long.ft{-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
+.dhikr .ar.long.ft.fb{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.dhikr .more{display:block;margin:2px auto 0;border:0;background:none;color:var(--accent);font:500 12px Outfit,sans-serif;letter-spacing:.02em;opacity:.85}
+.chip .car.cut,#tabList .t span{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabList .t span{max-width:100%}
 #tap{position:relative;width:100%;aspect-ratio:1;max-width:390px;margin:0 auto;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:50%}
 #tap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .center{position:absolute;inset:22%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;
@@ -66,7 +74,13 @@ box-shadow:0 14px 40px color-mix(in srgb,var(--accent) 22%,transparent),0 0 0 6p
 mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='black' stroke-width='1'><path d='M24 6l5.3 12.7L42 24l-12.7 5.3L24 42l-5.3-12.7L6 24l12.7-5.3z'/><rect x='13' y='13' width='22' height='22' transform='rotate(45 24 24)'/><rect x='13' y='13' width='22' height='22'/><circle cx='24' cy='24' r='3'/></g></svg>"),radial-gradient(circle,#000 30%,transparent 72%);mask-composite:intersect;mask-size:34px 34px,100% 100%;-webkit-mask-size:34px 34px,100% 100%;mask-repeat:repeat,no-repeat;-webkit-mask-repeat:repeat,no-repeat;mask-position:center;-webkit-mask-position:center}
 :root[data-metal] #count{background:var(--fill);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #0006)}
 #of{position:relative}
-#tap:active .center{transform:scale(.96)}
+/* pressable dome (main + goal counter) */
+#tap .center,.gc-center{transition:transform .5s cubic-bezier(.3,1.6,.45,1),box-shadow .5s ease}
+#tap .center.press,.gc-center.press{transform:scale(.955);transition:transform .09s ease-out,box-shadow .09s ease-out}
+#tap .center.press{box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 18%,transparent),0 0 0 6px color-mix(in srgb,var(--accent) 7%,transparent),inset 0 2px 0 #ffffff14,inset 0 10px 26px #00000030}
+.gc-center.press{box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 18%,transparent),inset 0 8px 22px #0000001f}
+#count,#gcN{display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.45,1)}
+.press #count,.press #gcN{transform:scale(.95);transition:transform .09s ease-out}
 #count{font-weight:700;font-size:clamp(52px,16vw,84px);line-height:1;font-variant-numeric:tabular-nums}
 #of{color:var(--soft);font-size:15px;margin-top:6px}
 .hint{color:var(--soft);font-size:13px;text-align:center;margin:-8px 0 0}
@@ -145,7 +159,12 @@ h3{font-size:16px;margin:0 0 10px}
 .pal .sw{display:flex;gap:4px;margin-bottom:8px}.pal .sw i{width:20px;height:20px;border-radius:50%;border:1px solid #0001}
 form{display:flex;flex-direction:column;gap:10px}
 input{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Outfit,sans-serif;padding:0 12px}
+textarea#fAr{border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px;box-sizing:border-box;outline:none;-webkit-appearance:none;appearance:none}
+textarea#fAr:focus,input:focus{border-color:var(--accent)}
 input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
+textarea.ar{font-family:Amiri,serif;font-size:20px;unicode-bidi:plaintext}
+textarea.ar::placeholder{font-family:Amiri,serif;font-size:20px}
+textarea#fAr{resize:none;line-height:1.8;min-height:56px;max-height:220px;overflow-y:auto;width:100%}
 .li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .drag{flex:none;width:36px;min-height:44px;border:0;background:none;color:var(--soft);font:700 18px/1 Outfit,sans-serif;letter-spacing:-2px;cursor:grab;touch-action:none;border-radius:10px}
 .drag:focus-visible{outline:3px solid var(--accent)}
@@ -168,7 +187,8 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
 .expander[aria-expanded=true] .chev{transform:rotate(180deg)}
 .vol{display:flex;align-items:center;gap:12px}
 .vol label{font-size:14px;color:var(--soft);white-space:nowrap}
-.vol output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.vol output{min-width:44px;display:flex;justify-content:flex-end}
+.lv{display:flex;align-items:flex-end;gap:3px;height:19px}.lv i{width:4px;border-radius:2px;background:var(--line);transition:background .2s}.lv i.f{background:var(--accent)}
 .vol input{flex:1;height:44px;accent-color:var(--accent);background:none}
 .vol.off{opacity:.45}
 .chimes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
@@ -188,14 +208,20 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
 #confirm p{margin:0 0 16px;font-size:17px}
 #splash{position:fixed;inset:0;z-index:100;background:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--accent) 14%,var(--bg)),var(--bg) 70%) no-repeat,var(--bg);transition:opacity .45s ease;cursor:pointer}
 #splash.out{opacity:0}
+#splash #spRing{transition:transform .5s cubic-bezier(.4,0,.2,1)}#splash.out #spRing{transform:translate(-50%,-50%) scale(1.04)}
 #spRing{position:absolute;width:min(calc(100vw - 32px),390px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)}
 #splashRing{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #splashRing .sb{fill:url(#bLit);opacity:0;transform-box:fill-box;transform-origin:center;animation:bead .3s ease-out forwards}
 #splashRing .sthread{opacity:0;animation:fadein .5s .3s forwards}
 .sp-dome{opacity:0;transform:scale(.85);animation:domein .6s .05s cubic-bezier(.2,.9,.3,1.1) forwards}
-.sp-bis{position:relative;font-family:Amiri,serif;font-size:clamp(15px,4.6vw,20px);line-height:1.7;color:var(--ink);text-align:center;margin:0;padding:0 10%;opacity:0;transform:translateY(8px);transition:opacity .6s ease-out,transform .6s ease-out}
-#splash.s1 .sp-bis{opacity:1;transform:none}
-#splash.s2 .sp-bis{opacity:0;transition-duration:.35s}
+.sp-bis{position:relative;font-family:Amiri,serif;font-size:clamp(16px,4.8vw,21px);line-height:1.7;color:var(--accent);text-align:center;margin:0;padding:0 10%;opacity:0;filter:blur(3px);
+ -webkit-mask-image:linear-gradient(to left,#000 45%,transparent 55%);mask-image:linear-gradient(to left,#000 45%,transparent 55%);
+ -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0% 0;mask-position:0% 0;
+ transition:opacity .5s ease-out,filter 1.1s ease-out,-webkit-mask-position 1.5s cubic-bezier(.45,.05,.3,1),mask-position 1.5s cubic-bezier(.45,.05,.3,1),transform .45s ease-in}
+:root[data-metal] .sp-bis span{background:var(--fill);-webkit-background-clip:text;background-clip:text;color:transparent}
+#splash.s1 .sp-bis{opacity:1;filter:blur(0);-webkit-mask-position:100% 0;mask-position:100% 0;animation:bisIn 1.5s cubic-bezier(.45,.05,.3,1) both}
+@keyframes bisIn{from{-webkit-mask-position:0% 0;mask-position:0% 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+#splash.s2 .sp-bis{opacity:0;filter:blur(2px);transform:translateY(-6px);transition:opacity .4s ease-in,filter .4s ease-in,transform .4s ease-in}
 @keyframes domein{to{opacity:1;transform:scale(1)}}
 @keyframes fadein{to{opacity:1}}
 @keyframes bead{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
@@ -223,9 +249,9 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
 #gcTap{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);border-radius:50%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #gcTap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .gc-track{fill:none;stroke:var(--pearl);stroke-width:10}
-.gc-arc{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .25s}
+.gc-arc{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.25,1.3,.45,1)}
 .gc-center{position:absolute;inset:16%;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 22%,transparent);transition:transform .08s}
-#gcTap:active .gc-center{transform:scale(.96)}
+
 #gcN{font-weight:700;font-size:clamp(52px,16vw,80px);line-height:1;font-variant-numeric:tabular-nums}
 .gc-center small{color:var(--soft);font-size:14px;margin-top:6px}
 .gtap{width:100%;margin-top:14px}
@@ -234,6 +260,52 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
 #ring .bg:not(.on) .spec,#ring .bg:not(.on) .rim,#ring .bg:not(.on) .shd{opacity:0}
 .pulse{animation:pulse .5s}@keyframes pulse{50%{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){#roundPop,.rp-card{animation:none}#splashRing .sb,#splashRing .sthread,.sp-dome{animation:none;opacity:1;transform:none}.pulse{animation:none}.center,#toast,body{transition:none}}
+
+/* sound+vibration icon toggles */
+.fb{display:flex;gap:8px}
+.fbt{width:46px;height:38px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--soft);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.fbt:active{transform:scale(.93)}
+.fbt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fbt[aria-pressed=true]{background:var(--fill);border-color:transparent;color:var(--on)}
+.fbt[aria-pressed=false]{position:relative}.fbt[aria-pressed=false]::after{content:'';position:absolute;width:24px;height:1.8px;background:currentColor;transform:rotate(-45deg);border-radius:2px}
+.addbtn{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;border-style:dashed}
+.addbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* history day rows (fold-out) */
+#days .day{padding:0;margin-bottom:8px;overflow:hidden;border-radius:14px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 14px;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.dh b{font-size:15px;font-weight:600}.dh .r{display:flex;align-items:center;gap:8px}
+.dh .tot{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.dchev{width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.22,.9,.24,1)}
+.day.open .dchev{transform:rotate(180deg)}
+.db>div{padding:0 14px 12px}
+.db .del{display:block;margin:8px 0 0 auto}
+/* manage: fold-out section cards */
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:24px;margin-top:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px -16px rgba(0,0,0,.28);transition:box-shadow .4s}
+.mc.open{box-shadow:0 2px 4px rgba(0,0,0,.06),0 20px 40px -18px rgba(0,0,0,.36)}
+.mh{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mi{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--fill);color:var(--on);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 5px 12px -4px rgba(0,0,0,.35);transition:transform .25s}
+.mh:active .mi{transform:scale(.92)}
+.mi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mh .t{flex:1;min-width:0;display:flex;flex-direction:column}.mh .t b{font-size:17px;font-weight:600}
+.mh .t small{color:var(--soft);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mchev{flex:none;width:32px;height:32px;padding:8px;border-radius:50%;background:var(--line);fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s cubic-bezier(.22,.9,.24,1)}
+.mc.open .mchev{transform:rotate(180deg)}
+.mb{overflow:hidden}
+.mh{transition:background .4s}
+.mc.open .mh{background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.mbi{padding:12px}
+.mbi>*:not(script){position:relative}
+.mbi{--well:color-mix(in srgb,var(--ink) 4%,var(--panel))}
+.mbw{background:var(--well);border-radius:18px;padding:4px 14px 14px}
+.mline{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-top:1px solid var(--line)}
+.mline b{font-weight:500;font-size:15.5px}
+.msub{padding:0 0 12px}
+#sndDeps,#clickVolRow,#chimeBox{transition:opacity .3s,filter .3s}
+.dis{opacity:.38;filter:saturate(.4);pointer-events:none}
+.slide{overflow:hidden}
+.mc.warn .mi{color:#e0a33a;background:color-mix(in srgb,#e0a33a 16%,transparent)}
+.mc.warn #dataSum{color:#e0a33a}
+@media (prefers-reduced-motion:reduce){.mchev{transition:none!important}}
 </style>
 </head>
 <body>
@@ -248,7 +320,7 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
 <div id="splash" aria-hidden="true">
   <div id="spRing">
     <svg id="splashRing" viewBox="0 0 400 400"></svg>
-    <div class="center sp-dome"><p class="sp-bis" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p></div>
+    <div class="center sp-dome"><p class="sp-bis" lang="ar" dir="rtl"><span>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span></p></div>
   </div>
 </div>
 <div class="wrap">
@@ -261,7 +333,7 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
 
   <section class="view" id="v-counter">
     <div class="chips" id="chips" role="group" aria-label="Choose dhikr"></div>
-    <div class="dhikr"><p class="ar" id="ar"></p><p class="en" id="en"></p></div>
+    <div class="dhikr"><p class="ar" id="ar" lang="ar"></p><span class="more" id="arMore" hidden aria-hidden="true">Scroll to read ↓</span><p class="en" id="en"></p></div>
     <button id="tap" aria-label="Count">
       <svg id="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
       <div class="center"><div id="count">0</div><div id="of"></div></div>
@@ -300,106 +372,111 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
       <div class="card stat"><b id="hWeek">0</b><span>Last 7 days</span></div>
       <div class="card stat"><b id="hStreak">0</b><span>Day streak</span></div>
     </div>
-    <div class="card"><h3>Last 7 days</h3><div class="week" id="week"></div></div>
-
-    <div>
-      <div class="seg" id="hRange" role="group" aria-label="Show days">
-        <button data-r="7">7 days</button><button data-r="30">30 days</button><button data-r="0">All</button>
-      </div>
-      <p class="muted" id="hRangeSum" style="margin:8px 4px 0"></p>
+    <div class="mc" id="mc-wk">
+      <button type="button" class="mh" aria-expanded="false" aria-controls="mb-wk"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="t"><b>Last 7 days</b><small id="wkSum"></small></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mb" id="mb-wk" hidden><div class="mbi"><div class="mbw" style="padding-top:12px"><div class="week" id="week"></div></div></div></div>
     </div>
-    <div id="days"></div>
-    <button class="btn" id="hMore" type="button" hidden>Show older days</button>
 
-    <div id="doneWrap"><h2 style="font-size:20px">Completed goals</h2><div id="doneList"></div></div>
+    <div class="mc" id="mc-log">
+      <button type="button" class="mh" aria-expanded="false" aria-controls="mb-log"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span><span class="t"><b>Daily log</b><small id="logSum"></small></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mb" id="mb-log" hidden><div class="mbi"><div class="mbw" style="padding-top:12px">
+        <div class="seg" id="hRange" role="group" aria-label="Show days">
+          <button data-r="7">7 days</button><button data-r="30">30 days</button><button data-r="0">All</button>
+        </div>
+        <p class="muted" id="hRangeSum" style="margin:8px 4px 10px"></p>
+        <div id="days"></div>
+        <button class="btn" id="hMore" type="button" hidden style="width:100%;margin-top:10px">Show older days</button>
+      </div></div></div>
+    </div>
 
-    <div class="card">
-      <h3>Manage history</h3>
-      <div class="vol" style="flex-wrap:wrap">
-        <label for="keepSel">Keep history for</label>
-        <select id="keepSel" class="sel">
-          <option value="0">Forever</option><option value="365">1 year</option><option value="180">6 months</option>
-          <option value="90">90 days</option><option value="30">30 days</option>
-        </select>
-      </div>
-      <p class="muted" style="margin:6px 0 14px">Days older than this are deleted automatically.</p>
-      <button class="btn danger" id="hClear" type="button" style="width:100%">Clear all history</button>
+    <div class="mc" id="doneWrap">
+      <button type="button" class="mh" aria-expanded="false" aria-controls="mb-done"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span class="t"><b>Completed goals</b><small id="doneSum"></small></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mb" id="mb-done" hidden><div class="mbi"><div class="mbw" style="padding-top:12px"><div id="doneList"></div></div></div></div>
+    </div>
+
+    <div class="mc" id="mc-hset">
+      <button type="button" class="mh" aria-expanded="false" aria-controls="mb-hset"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><span class="t"><b>History settings</b><small id="hsetSum"></small></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mb" id="mb-hset" hidden><div class="mbi"><div class="mbw" style="padding-top:12px">
+        <div class="vol" style="flex-wrap:wrap">
+          <label for="keepSel">Keep history for</label>
+          <select id="keepSel" class="sel">
+            <option value="0">Forever</option><option value="365">1 year</option><option value="180">6 months</option>
+            <option value="90">90 days</option><option value="30">30 days</option>
+          </select>
+        </div>
+        <p class="muted" style="margin:6px 0 14px">Older days are deleted automatically.</p>
+        <button class="btn danger" id="hClear" type="button" style="width:100%">Clear all history</button>
+      </div></div></div>
     </div>
   </section>
 
   <section class="view" id="v-manage">
-    <div class="card">
-      <button type="button" class="expander" id="palShow" aria-expanded="false" aria-controls="pals">
-        <span class="t"><b>Colour palette</b><span class="muted">Current: <span id="palName"></span></span></span>
-        <svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="pals" id="pals" role="group" aria-label="Palette" hidden style="margin-top:14px"></div>
+    <div class="mc" id="mc-pal">
+      <button type="button" class="mh" aria-expanded="false" aria-controls="mb-pal"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.3"/><circle cx="17.5" cy="10.5" r="1.3"/><circle cx="8.5" cy="7.5" r="1.3"/><circle cx="6.5" cy="12.5" r="1.3"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 5.9 17.5 2 12 2z"/></svg></span><span class="t"><b>Colour palette</b><small id="palName"></small></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mb" id="mb-pal" hidden><div class="mbi"><div class="mbw">
+        <div class="pals" id="pals" role="group" aria-label="Palette"></div>
+      </div></div></div>
     </div>
 
-    <h2>Counter</h2>
-    <div class="card">
-      <div class="tog">
-        <div class="t"><b>Round complete pop-up</b><p class="muted">Shows a summary when you reach your target. Your next tap only closes it and doesn't count.</p></div>
-        <label class="tgl"><input type="checkbox" id="popOn" aria-label="Round complete pop-up"><span></span></label>
-      </div>
+    <div class="mc" id="mc-snd">
+      <button type="button" class="mh" aria-expanded="false" aria-controls="mb-snd"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></span><span class="t"><b>Sound &amp; vibration</b><small id="sndSum"></small></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mb" id="mb-snd" hidden><div class="mbi"><div class="mbw">
+        <div class="mline" style="border-top:0"><b>Tap</b><span class="fb">
+          <button type="button" class="fbt" id="clickOn" aria-pressed="true" aria-label="Tap sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+          <button type="button" class="fbt" id="vTap" aria-pressed="true" aria-label="Tap vibration"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M3.5 9v6M20.5 9v6"/></svg></button></span></div>
+        <div class="vol msub" id="clickVolRow">
+          <label for="clickVol">Volume</label>
+          <input type="range" id="clickVol" min="1" max="100" step="1">
+          <output id="clickVolOut" for="clickVol"></output>
+        </div>
+        <div class="mline"><b>Target reached</b><span class="fb">
+          <button type="button" class="fbt" id="chimeOn" aria-pressed="true" aria-label="Target reached sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+          <button type="button" class="fbt" id="vDone" aria-pressed="true" aria-label="Target reached vibration"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M3.5 9v6M20.5 9v6"/></svg></button></span></div>
+        <div class="msub" id="chimeBox">
+          <div class="vol" id="chimeVolRow">
+            <label for="chimeVol">Volume</label>
+            <input type="range" id="chimeVol" min="1" max="100" step="1">
+            <output id="chimeVolOut" for="chimeVol"></output>
+          </div>
+          <p class="lbl" style="margin-top:10px">Tone</p>
+          <div class="chimes" id="chimes" role="group" aria-label="Tone"></div>
+        </div>
+      </div></div></div>
     </div>
 
-    <h2>Sound</h2>
-    <div class="card">
-      <div class="row" style="align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)">
-        <button class="btn" type="button" id="sndTest" style="flex:none">▶ Test sound</button>
-        <p class="muted" id="sndStatus" role="status" style="flex:1;margin:0">Sound check: Not played yet</p>
-      </div>
-      <div class="tog" style="margin-bottom:14px">
-        <div class="t"><b>Click on every tap</b><p class="muted">A light click each time you count.</p></div>
-        <label class="tgl"><input type="checkbox" id="clickOn" aria-label="Click on every tap"><span></span></label>
-      </div>
-      <div class="vol" id="clickVolRow" style="margin:-4px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)">
-        <label for="clickVol">Click volume</label>
-        <input type="range" id="clickVol" min="1" max="100" step="1">
-        <output id="clickVolOut" for="clickVol"></output>
-      </div>
-      <div class="tog">
-        <div class="t"><b>Chime when a round is complete</b><p class="muted">A soft bell when you reach your target. It's silent when your phone's ring/silent switch is on silent.</p></div>
-        <label class="tgl"><input type="checkbox" id="chimeOn" aria-label="Chime when a round is complete"><span></span></label>
-      </div>
-      <div class="vol" id="chimeVolRow" style="margin-top:10px">
-        <label for="chimeVol">Chime volume</label>
-        <input type="range" id="chimeVol" min="1" max="100" step="1">
-        <output id="chimeVolOut" for="chimeVol"></output>
-      </div>
-      <p class="lbl" style="margin-top:14px">Chime sound · tap to hear it</p>
-      <div class="chimes" id="chimes" role="group" aria-label="Chime sound"></div>
+    <div class="mc" id="mc-tabs">
+      <button type="button" class="mh" aria-expanded="false" aria-controls="mb-tabs"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="1.4" fill="currentColor"/><circle cx="20.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="20.5" r="1.4" fill="currentColor"/><circle cx="3.5" cy="12" r="1.4" fill="currentColor"/></svg></span><span class="t"><b>My dhikr</b><small id="tabsSum"></small></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mb" id="mb-tabs" hidden><div class="mbi"><div class="mbw">
+        <div id="tabList"></div>
+        <button type="button" class="btn addbtn" id="addHead" aria-expanded="false" aria-controls="addWrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New dhikr</button>
+        <div id="addWrap" hidden><div style="padding-top:12px">
+<form id="addForm">
+          <input id="fEn" placeholder="Name, e.g. Ya Hayyu Ya Qayyum" required maxlength="60" autocomplete="off">
+          <textarea id="fAr" class="ar" placeholder="عربي" maxlength="3000" rows="2" dir="rtl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+          <input id="fT" type="number" inputmode="numeric" min="0" max="100000" placeholder="Target, e.g. 100 (optional)">
+          <button class="btn pri" type="submit">Add dhikr</button>
+        </form>
+        </div></div>
+      </div></div></div>
     </div>
 
-    <h2>Your dhikr tabs</h2>
-    <p class="muted" style="margin:-10px 0 0 2px">Hold ⋮⋮ and drag to change the order of the tabs.</p>
-    <div class="card" id="tabList"></div>
-    <div class="card" id="hiddenCard"><h3>Add back</h3><div id="hiddenList"></div></div>
 
-    <h2 id="addHead">Add your own dhikr</h2>
-    <div class="card">
-      <form id="addForm">
-        <input id="fEn" placeholder="Name, e.g. Ya Hayyu Ya Qayyum" required maxlength="60" autocomplete="off">
-        <input id="fAr" class="ar" placeholder="عربي (optional)" maxlength="80" autocomplete="off">
-        <input id="fT" type="number" inputmode="numeric" min="0" max="100000" placeholder="Target, e.g. 100 (optional)">
-        <button class="btn pri" type="submit">Add dhikr</button>
-      </form>
-    </div>
 
-    <h2>Your data</h2>
-    <div class="card" id="dataCard">
-            <p class="muted" id="dataStatus"></p>
-      <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="bkCopy">Copy backup</button><button class="btn" type="button" id="bkOpen" aria-expanded="false" aria-controls="bkRestore">Restore</button></div>
-      <div id="bkRestore" hidden style="margin-top:12px">
-        <textarea id="bkText" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" class="sel" rows="4" style="width:100%;padding:10px;min-height:96px;font-size:14px" placeholder="Paste your backup here"></textarea>
-        <div class="row" style="margin-top:8px"><button class="btn" type="button" id="bkCancel">Cancel</button><button class="btn pri" type="button" id="bkApply">Restore from backup</button></div>
-      </div>
-      <div id="autoBk" style="margin-top:14px"></div>
-      <div id="bkShow" hidden style="margin-top:12px">
-        <p class="muted">Your phone didn't allow automatic copying. Select all of this text, copy it, and keep it somewhere safe:</p>
-        <textarea id="bkOut" class="sel" rows="4" readonly style="width:100%;padding:10px;min-height:96px;font-size:13px"></textarea>
-      </div>
+    <div class="mc" id="dataCard">
+      <button type="button" class="mh" aria-expanded="false" aria-controls="mb-data"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.3 13 3.5 3.5 0 0 0 6.5 19z"/><path d="m9 14 2 2 4-4"/></svg></span><span class="t"><b>Your data</b><small id="dataSum"></small></span><svg class="mchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="mb" id="mb-data" hidden><div class="mbi"><div class="mbw">
+        <p class="muted" id="dataStatus"></p>
+        <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="bkCopy">Copy backup</button><button class="btn" type="button" id="bkOpen" aria-expanded="false" aria-controls="bkRestore">Restore</button></div>
+        <div id="bkRestore" hidden><div style="padding-top:12px">
+          <textarea id="bkText" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" class="sel" rows="4" style="width:100%;padding:10px;min-height:96px;font-size:14px" placeholder="Paste your backup here"></textarea>
+          <div class="row" style="margin-top:8px"><button class="btn" type="button" id="bkCancel">Cancel</button><button class="btn pri" type="button" id="bkApply">Restore from backup</button></div>
+        </div></div>
+        <div id="autoBk" style="margin-top:14px"></div>
+        <div id="bkShow" hidden style="margin-top:12px">
+          <p class="muted">Your phone didn't allow automatic copying. Select all of this text, copy it, and keep it somewhere safe:</p>
+          <textarea id="bkOut" class="sel" rows="4" readonly style="width:100%;padding:10px;min-height:96px;font-size:13px"></textarea>
+        </div>
+      </div></div></div>
     </div>
   </section>
   <p class="sync" id="sync">Saving…</p>
@@ -413,7 +490,7 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
     <div class="gc-prog"><b id="gcTot"></b><span id="gcOf"></span><span class="gc-left" id="gcLeft"></span></div>
     <button id="gcTap" type="button" aria-label="Count for this goal">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" class="gc-track"/><circle cx="100" cy="100" r="88" class="gc-arc" id="gcArc"/></svg>
-      <span class="gc-center"><span id="gcN">0</span><small>this session</small></span>
+      <span class="gc-center"><span id="gcN">0</span><small id="gcNof"></small></span>
     </button>
     <p class="hint">Tap anywhere on the circle · saved as you go</p>
     <div class="row"><button class="btn" id="gcUndo" type="button">Undo −1</button><button class="btn pri" id="gcDone" type="button">Done</button></div>
@@ -442,14 +519,14 @@ input.ar{font-family:Amiri,serif;font-size:20px;direction:rtl}
 let countReady=false;
 {
  const sr=document.getElementById('splashRing'),N=33,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let h='<circle class="sthread" cx="200" cy="200" r="170" fill="none" stroke="color-mix(in srgb,var(--accent) 45%,transparent)" stroke-width="2"/>';
+ let h='';
  for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N;h+=`<circle class="sb" cx="${(200+170*Math.cos(a)).toFixed(1)}" cy="${(200+170*Math.sin(a)).toFixed(1)}" r="14" style="animation-delay:${(0.5+i*0.045).toFixed(3)}s"/>`}
  sr.innerHTML=h;
  const sp=document.getElementById('splash'),box=document.getElementById('spRing');let gone=false;const timers=[];
- // sit exactly on top of the counter's ring, so the fade lands on the counter with no jump
+ // always centred on screen (same look whatever dhikr is open); only match the counter ring's size
  const place=()=>{const t=document.getElementById('tap');if(!t||!document.getElementById('v-counter').classList.contains('on'))return;
   const r=t.getBoundingClientRect();if(!r.width)return;
-  Object.assign(box.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',transform:'none'})};
+  box.style.width=r.width+'px'};
  const raf=window.requestAnimationFrame||(f=>setTimeout(f,16));raf(()=>raf(place));setTimeout(place,0);setTimeout(place,250);addEventListener('resize',place);
  const hide=()=>{if(gone)return;gone=true;timers.forEach(clearTimeout);sp.classList.add('out');setTimeout(()=>{sp.remove();setTimeout(()=>{countReady=true},250)},500)};
  const swallow=e=>{e.preventDefault();e.stopPropagation();hide()};
@@ -604,6 +681,7 @@ async function checkRestore(){
 function renderSync(){
  const msg={ok:'Saved to the cloud and this device',local:'Saved on this phone only — make a backup in Manage → Your data',full:'Account storage full — saved on this phone only',checking:'Saving…'}[acct];
  const el=document.getElementById('sync');if(el){el.textContent=msg;el.classList.toggle('warn',acct==='local'||acct==='full')}
+ const sm=document.getElementById('dataSum');if(sm)sm.textContent={ok:'Saved to the cloud',local:'Saved on this phone only',full:'Storage full · this phone only',checking:'Checking…'}[acct];
  const ds=document.getElementById('dataStatus');
  if(ds){ds.textContent=acct==='ok'?'Your counts, history, goals and settings are saved to the cloud and this phone, so app updates never touch them. A backup is still handy if you switch phones or clear your browser.'
   :acct==='checking'?'Checking where your data is saved…'
@@ -621,14 +699,15 @@ $('bkCopy').addEventListener('click',()=>{
  const code=makeBackup();
  const show=()=>{$('bkShow').hidden=false;$('bkOut').value=code;$('bkOut').focus();$('bkOut').select()};
  try{navigator.clipboard.writeText(code).then(()=>toast('Backup copied — paste it in Notes or WhatsApp to keep it'),show)}catch(e){show()}});
-$('bkOpen').addEventListener('click',()=>{const open=$('bkRestore').hidden;$('bkRestore').hidden=!open;$('bkOpen').setAttribute('aria-expanded',open);if(open)$('bkText').focus()});
-$('bkCancel').addEventListener('click',()=>{$('bkRestore').hidden=true;$('bkText').value='';$('bkOpen').setAttribute('aria-expanded','false')});
+$('bkRestore').classList.add('slide');
+$('bkOpen').addEventListener('click',()=>{const open=$('bkRestore').hidden;slide($('bkRestore'),open);$('bkOpen').setAttribute('aria-expanded',open);if(open)setTimeout(()=>$('bkText').focus({preventScroll:true}),60)});
+$('bkCancel').addEventListener('click',()=>{slide($('bkRestore'),false);$('bkText').value='';$('bkOpen').setAttribute('aria-expanded','false')});
 $('bkApply').addEventListener('click',()=>{let o;
  try{o=readBackup($('bkText').value)}catch(e){toast('That doesn\'t look like a Tasbeeh backup');return}
  const days=Object.keys(o.hist||{}).length,gl=(o.goals||[]).length;
  ask(`Restore this backup (${days} day${days===1?'':'s'} of history, ${gl} goal${gl===1?'':'s'})? It replaces everything currently in the app.`,()=>{
   st=Object.assign({cur:'subhan',pal:'rose',custom:[],data:{},hist:{},u:0},o);
-  $('bkText').value='';$('bkRestore').hidden=true;$('bkOpen').setAttribute('aria-expanded','false');
+  $('bkText').value='';slide($('bkRestore'),false);$('bkOpen').setAttribute('aria-expanded','false');
   save();renderAll();toast('Backup restored')},null,{yes:'Restore',pri:true})});
 
 /* ---------- chime (generated, no sound file) ---------- */
@@ -716,20 +795,32 @@ function applyPal(){if(!PALS[st.pal])st.pal=PAL_OLD[st.pal]||'rose';const p=PALS
 const BEADS=33,R=170,C=200;
 let ring='<circle cx="200" cy="200" r="170" fill="none" stroke="color-mix(in srgb,var(--accent) 45%,transparent)" stroke-width="2"/>';
 for(let i=0;i<BEADS;i++){const a=-Math.PI/2+i*2*Math.PI/BEADS;
- ring+=`<g class="bg" transform="translate(${(C+R*Math.cos(a)).toFixed(1)} ${(C+R*Math.sin(a)).toFixed(1)})">`+
+ ring+=`<g class="bg" transform="translate(${(C+R*Math.cos(a)).toFixed(1)} ${(C+R*Math.sin(a)).toFixed(1)})"><g class="bi">`+
   `<ellipse class="shd" cx="1.8" cy="9.5" rx="12" ry="4.6" fill="#000" opacity=".32" filter="url(#bShadow)"/>`+
-  `<circle class="bd" r="14"/>`+
+  `<circle class="base" r="14" fill="var(--pearl)"/><circle class="bd" r="14"/>`+
   `<circle class="rim" r="13.4" fill="none" stroke="url(#bRim)" stroke-width="1.3"/>`+
-  `<ellipse class="spec" cx="-4.9" cy="-5.8" rx="5.3" ry="3.5" transform="rotate(-32 -4.9 -5.8)" fill="url(#bSpec)"/></g>`}
+  `<ellipse class="spec" cx="-4.9" cy="-5.8" rx="5.3" ry="3.5" transform="rotate(-32 -4.9 -5.8)" fill="url(#bSpec)"/></g></g>`}
 $('ring').innerHTML=ring;
 const beads=[...document.querySelectorAll('.bd')];
 $('seg').innerHTML=TARGETS.map(t=>`<button data-t="${t}">${t||'∞'}</button>`).join('');
 
-function markBeads(){beads.forEach(b=>b.parentNode.classList.toggle('on',b.getAttribute('fill')==='url(#bLit)'))}
+function fitAr(){const e=$('ar');if(!e)return;e.classList.remove('long','fb','ft');e.scrollTop=0;
+ const long=(e.textContent||'').length>70;e.classList.toggle('long',long);
+ requestAnimationFrame(()=>{const over=long&&e.scrollHeight>e.clientHeight+4;e.classList.toggle('fb',over);$('arMore').hidden=!over})}
+function arFade(){const e=$('ar');if(!e.classList.contains('long'))return;const top=e.scrollTop>4,bot=e.scrollTop+e.clientHeight<e.scrollHeight-4;
+ e.classList.toggle('ft',top);e.classList.toggle('fb',bot);if(!bot)$('arMore').hidden=true}
+function markBeads(){beads.forEach(b=>b.closest('.bg').classList.toggle('on',b.getAttribute('fill')==='url(#bLit)'))}
+/* rolling bead: the newly lit bead rolls in from the previous slot */
+let rollKey='',rollN=-1;
+function rollBead(i){if(i<0||i>=BEADS)return;const bi=beads[i].parentNode;if(!bi.animate)return;
+ const a1=-Math.PI/2+i*2*Math.PI/BEADS,a0=a1-2*Math.PI/BEADS;const dx=R*(Math.cos(a0)-Math.cos(a1)),dy=R*(Math.sin(a0)-Math.sin(a1));
+ try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+ bi.animate([{transform:`translate(${dx}px,${dy}px) scale(.82)`},{transform:'translate(0,0) scale(1.13)',offset:.62},{transform:'translate(0,0) scale(1)'}],{duration:560,easing:'cubic-bezier(.25,1.1,.45,1)'});
+ const sp=bi.querySelector('.spec');if(sp)sp.animate([{opacity:.2},{opacity:1}],{duration:560,easing:'ease-out'})}
 function renderCounter(){
  const x=cur(),v=dd(x.id),t=v.t||0,today=(st.hist[dk()]||{})[x.id]||0;
- $('chips').innerHTML=visible().map(k=>`<button class="chip" data-id="${esc(k.id)}" aria-pressed="${k.id===x.id}" aria-label="${esc(k.en)}"><span class="${k.ar?'car':''}" ${k.ar?'dir="rtl" lang="ar"':''}>${esc(k.ar||k.en)}</span></button>`).join('')+'<button type="button" class="chip add" id="addChip" aria-label="Add your own dhikr">+</button>';
- $('ar').textContent=x.ar||x.en;$('ar').style.fontFamily=x.ar?'':'Outfit,sans-serif';
+ $('chips').innerHTML=visible().map(k=>`<button class="chip" data-id="${esc(k.id)}" aria-pressed="${k.id===x.id}" aria-label="${esc(k.en)}">${(k.ar&&k.ar.length<=28)?`<span class="car" dir="rtl" lang="ar">${esc(k.ar)}</span>`:`<span>${esc(k.en)}</span>`}</button>`).join('')+'<button type="button" class="chip add" id="addChip" aria-label="Add your own dhikr">+</button>';
+ $('ar').textContent=x.ar||x.en;$('ar').style.fontFamily=x.ar?'':'Outfit,sans-serif';fitAr();
  $('en').textContent=x.ar?x.en:'';
  $('count').textContent=v.n;$('of').textContent=t?`of ${t}`:'no limit';
  $('rounds').textContent=v.r;$('today').textContent=today.toLocaleString();
@@ -741,6 +832,9 @@ function renderCounter(){
    else if(d<=2&&v.n>d){b.setAttribute('fill','url(#bLit)');b.setAttribute('opacity',d===1?'.6':'.3');b.setAttribute('r',14);b.removeAttribute('filter')}
    else{b.setAttribute('fill','var(--pearl)');b.removeAttribute('opacity');b.setAttribute('r',14);b.removeAttribute('filter')}})}
  markBeads();
+ {const key=x.id+':'+t;if(key===rollKey&&v.n===rollN+1){let idx=-1;
+   if(t){const l1=Math.round(v.n/t*BEADS),l0=Math.round((v.n-1)/t*BEADS);if(l1>l0)idx=l1-1}else idx=(v.n-1)%BEADS;
+   rollBead(idx)}rollKey=key;rollN=v.n}
  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t));
 }
 function addHist(id,n){const k=dk(),h=st.hist[k]||(st.hist[k]={});h[id]=Math.max(0,(h[id]||0)+n);if(!h[id])delete h[id];if(!Object.keys(h).length)delete st.hist[k]}
@@ -758,10 +852,10 @@ function closeRoundPop(){if(!popOpen)return;popOpen=false;$('roundPop').hidden=t
 document.addEventListener('keydown',e=>{if(popOpen&&(e.key==='Escape'||e.key==='Enter'||e.code==='Space')){e.preventDefault();e.stopPropagation();closeRoundPop()}},true);
 function inc(){if(!countReady||!$('v-counter').classList.contains('on'))return;
  if(popOpen){if(Date.now()-popAt>500)closeRoundPop();return}const x=cur(),v=dd(x.id),t=v.t||0;v.n++;addHist(x.id,1);
- if(t&&v.n>=t){v.r++;v.n=0;if(st.chime!==false)chime();buzz([60,60,180]);const c=document.querySelector('#tap .center');c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');
-  if(st.pop!==false){save();showRoundPop(x,v,t);return}
+ if(t&&v.n>=t){v.r++;v.n=0;if(st.chime!==false)chime();if(st.vDone!==false)buzz([60,60,180]);const c=document.querySelector('#tap .center');c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');
+  {save();showRoundPop(x,v,t);return}
   toast(`Round ${v.r} complete · ${t}`)}
- else{if(st.click!==false)tick();buzz(15)}
+ else{if(st.click!==false)tick();if(st.vTap!==false)buzz(15)}
  save();renderCounter()}
 $('tap').addEventListener('click',inc);
 $('undo').addEventListener('click',()=>{const x=cur(),v=dd(x.id),t=v.t||0;
@@ -798,21 +892,25 @@ function renderHistory(){
  const shown=inRange.slice(0,hLimit);
  $('hMore').hidden=inRange.length<=hLimit;
  $('keepSel').value=String(st.keep||0);
+ $('wkSum').textContent=`${vals.reduce((a,b)=>a+b,0).toLocaleString()} counts this week`;
+ $('logSum').textContent=keys.length?`${keys.length} day${keys.length>1?'s':''} recorded`:'No days yet';
+ $('hsetSum').textContent='Keep: '+$('keepSel').selectedOptions[0].textContent;
  $('days').innerHTML=shown.length?shown.map(k=>{const h=st.hist[k],tot=sum(k),rows=Object.entries(h).sort((a,b)=>b[1]-a[1]);
-  return `<article class="day"><header><b>${fmt(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b><span class="r"><span>${tot.toLocaleString()}</span><button class="del" data-delday="${k}" aria-label="Delete this day">Delete</button></span></header>`+
-  rows.map(([id,n])=>`<div class="hr"><span>${esc((find(id)||{en:'Removed dhikr'}).en)}</span><span class="n">${n.toLocaleString()}</span><div class="bar"><i style="width:${n/tot*100}%"></i></div></div>`).join('')+'</article>'}).join('')
+  const op=openDays.has(k);
+  return `<article class="day${op?' open':''}" data-day="${k}"><button type="button" class="dh" aria-expanded="${op}"><b>${fmt(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b><span class="r"><span class="tot">${tot.toLocaleString()}</span>${CHV}</span></button><div class="db"${op?'':' hidden'}><div>`+
+  rows.map(([id,n])=>`<div class="hr"><span>${esc((find(id)||{en:'Removed dhikr'}).en)}</span><span class="n">${n.toLocaleString()}</span><div class="bar"><i style="width:${n/tot*100}%"></i></div></div>`).join('')+`<button class="del" data-delday="${k}" type="button">Delete this day</button></div></div></article>`}).join('')
   :`<div class="card"><p class="muted">${keys.length?'Nothing in this period.':'No history yet. Every tap you count is saved here by date.'}</p></div>`;
- document.querySelectorAll('#days .day').forEach(a=>a.style.marginBottom='12px');
  renderDone();
 }
 
-let hRange=0,hLimit=10;
+let hRange=0,hLimit=10;const openDays=new Set();const CHV='<svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function daysAgo(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d}
 function olderThan(keep){if(!keep)return[];const cut=dk(daysAgo(keep-1));return Object.keys(st.hist).filter(k=>k<cut)}
 function prune(){const old=olderThan(st.keep||0);if(!old.length)return false;old.forEach(k=>delete st.hist[k]);return true}
 $('hRange').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hRange=+b.dataset.r;hLimit=10;renderHistory()});
 $('hMore').addEventListener('click',()=>{hLimit+=10;renderHistory()});
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-delday]');if(!b)return;const k=b.dataset.delday;
+$('days').addEventListener('click',e=>{const h=e.target.closest('.dh');if(h){const a=h.closest('.day'),k=a.dataset.day,o=!openDays.has(k);if(o)openDays.add(k);else openDays.delete(k);a.classList.toggle('open',o);h.setAttribute('aria-expanded',o);slide(a.querySelector('.db'),o);return}
+ const b=e.target.closest('[data-delday]');if(!b)return;const k=b.dataset.delday;
  ask(`Delete all counts for ${fmt(k).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}? This can't be undone.`,()=>{delete st.hist[k];save();renderHistory();toast('Day deleted')})});
 $('keepSel').addEventListener('change',e=>{const v=+e.target.value,old=olderThan(v);
  const apply=()=>{st.keep=v;prune();save();renderHistory();toast(v?'History will be kept for '+e.target.selectedOptions[0].textContent:'History kept forever')};
@@ -861,7 +959,7 @@ function goalCard(g){
 function restartGoal(g){const n={id:'g'+Date.now().toString(36),en:g.en,ar:g.ar,target:g.target,created:Date.now(),done:null,log:[]};goals().unshift(n);save();return n}
 function completeGoal(g){
  g.done=Date.now();openLogs.delete(g.id);openMenu=null;editing=null;
- if(st.chime!==false)chime();buzz([60,60,180]);save();renderGoals();
+ if(st.chime!==false)chime();if(st.vDone!==false)buzz([60,60,180]);save();renderGoals();
  ask(`MashaAllah — “${g.en}” complete: ${nf(gTotal(g))} / ${nf(g.target)}. It's saved in History. Start the same goal again?`,
   ()=>{restartGoal(g);renderGoals();toast('Started again from 0')},null,{yes:'Start again',no:'Done',pri:true});
 }
@@ -889,8 +987,8 @@ let gc=null; // {g, idx, n}
 const GC_C=2*Math.PI*88;
 function gcRender(){if(!gc)return;const g=gc.g,tot=gTotal(g),pct=Math.min(1,tot/g.target);
  $('gcAr').textContent=g.ar||'';$('gcAr').hidden=!g.ar;$('gcEn').textContent=g.en;
- $('gcTot').textContent=nf(tot);$('gcOf').textContent='/ '+nf(g.target);$('gcLeft').textContent=nf(Math.max(0,g.target-tot))+' to go';
- $('gcN').textContent=nf(gc.n);
+ $('gcTot').textContent='+'+nf(gc.n);$('gcOf').textContent='this session';$('gcLeft').textContent=nf(Math.max(0,g.target-tot))+' to go';
+ $('gcN').textContent=nf(tot);$('gcNof').textContent='of '+nf(g.target);
  const a=$('gcArc');a.style.strokeDasharray=GC_C;a.style.strokeDashoffset=GC_C*(1-pct);
  $('gcUndo').disabled=gc.n<1;}
 function openGoalCounter(g){gc={g,idx:-1,n:0};gcRender();$('gCount').hidden=false;document.body.style.overflow='hidden'}
@@ -899,13 +997,19 @@ function closeGoalCounter(showToast=true){if(!gc)return;const {g,n}=gc;gc=null;$
 function gcTap(){if(!gc)return;const g=gc.g;
  if(gc.idx<0||!g.log[gc.idx]){g.log.push({t:Date.now(),n:0});gc.idx=g.log.length-1}
  g.log[gc.idx].n++;gc.n++;
- if(st.click!==false)tick();buzz(15);
+ if(st.click!==false)tick();if(st.vTap!==false)buzz(15);
  const c=document.querySelector('.gc-center');c.classList.remove('pulse');
  save();gcRender();
  if(gTotal(g)>=g.target){closeGoalCounter(false);completeGoal(g)}}
 function gcUndo(){if(!gc||gc.n<1)return;const e=gc.g.log[gc.idx];if(!e)return;
  e.n--;gc.n--;if(e.n<=0){gc.g.log.splice(gc.idx,1);gc.idx=-1}save();gcRender()}
 $('gcTap').addEventListener('click',gcTap);
+$('ar').addEventListener('scroll',arFade,{passive:true});
+$('fAr').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(220,t.scrollHeight+2)+'px'});
+/* press-in feel for both counters */
+[['tap','#tap .center'],['gcTap','.gc-center']].forEach(([id,sel])=>{const b=$(id),c=()=>document.querySelector(sel);
+ b.addEventListener('pointerdown',()=>{const e=c();if(e)e.classList.add('press')});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{const e=c();if(e)e.classList.remove('press')}))});
 $('gcUndo').addEventListener('click',gcUndo);
 $('gcDone').addEventListener('click',()=>closeGoalCounter());
 $('gcClose').addEventListener('click',()=>closeGoalCounter());
@@ -957,7 +1061,7 @@ $('goalList').addEventListener('submit',e=>{
 const openDone=new Set();
 function renderDone(){
  const dn=goals().filter(g=>g.done).sort((a,b)=>b.done-a.done);
- $('doneWrap').hidden=!dn.length;
+ $('doneWrap').hidden=!dn.length;$('doneSum').textContent=`${dn.length} completed`;
  $('doneList').innerHTML=dn.map(g=>{const tot=gTotal(g),days=Math.max(1,Math.round((fmt(dk(new Date(g.done)))-fmt(dk(new Date(g.created))))/864e5)+1),open=openDone.has(g.id);
   return `<article class="goal done" data-g="${esc(g.id)}">
    <div class="gh"><div class="t">${g.ar?`<p class="gar" dir="rtl" lang="ar">${esc(g.ar)}</p>`:''}<div class="gen">${esc(g.en)}</div></div><span class="badge">Completed</span></div>
@@ -979,38 +1083,70 @@ function renderManage(){
  const pe=Object.entries(PALS);
  $('pals').innerHTML='<p class="palgrp">Light</p>'+pe.filter(e=>!e[1].dark).map(tile).join('')+'<p class="palgrp">Dark</p>'+pe.filter(e=>e[1].dark).map(tile).join('');
  $('palName').textContent=(PALS[st.pal]||PALS.rose).name;
- $('popOn').checked=st.pop!==false;
- $('chimeOn').checked=st.chime!==false;
- const hv=st.chimeVol??50;$('chimeVol').value=hv;$('chimeVolOut').textContent=hv+'%';
- $('chimeVol').disabled=st.chime===false;$('chimeVolRow').classList.toggle('off',st.chime===false);
- $('clickOn').checked=st.click!==false;
- const cv=st.clickVol??50;$('clickVol').value=cv;$('clickVolOut').textContent=cv+'%';
- $('clickVol').disabled=st.click===false;$('clickVolRow').classList.toggle('off',st.click===false);
  const ct=CHIMES[st.chimeType]?st.chimeType:'bell';
- $('chimes').innerHTML=Object.entries(CHIMES).map(([k,c])=>`<button type="button" data-c="${k}" aria-pressed="${k===ct}">♪ ${c.name}</button>`).join('');
+ $('chimeOn').setAttribute('aria-pressed',st.chime!==false);
+ const hv=st.chimeVol??50;$('chimeVol').value=hv;$('chimeVolOut').innerHTML=lvl(hv);
+ $('chimeVol').disabled=st.chime===false;$('chimeBox').classList.toggle('dis',st.chime===false);
+ $('clickOn').setAttribute('aria-pressed',st.click!==false);
+ const cv=st.clickVol??50;$('clickVol').value=cv;$('clickVolOut').innerHTML=lvl(cv);
+ $('clickVol').disabled=st.click===false;$('clickVolRow').classList.toggle('dis',st.click===false);
+ $('sndSum').textContent='Tap and target';
+ $('vTap').setAttribute('aria-pressed',st.vTap!==false);$('vDone').setAttribute('aria-pressed',st.vDone!==false);
+ $('chimes').innerHTML=Object.entries(CHIMES).map(([k,c])=>`<button type="button" data-c="${k}" aria-pressed="${k===ct}">${c.name}</button>`).join('');
  const vis=visible();
+ $('tabsSum').textContent='Arrange, remove or create new';
  $('tabList').innerHTML=vis.map(c=>`<div class="li" data-id="${esc(c.id)}"><button class="drag" type="button" aria-label="Move ${esc(c.en)}. Drag, or use arrow up and down">⋮⋮</button><div class="t">${c.ar?`<span dir="rtl" lang="ar">${esc(c.ar)}</span>`:''}<b>${esc(c.en)}</b></div><button class="x" data-rm="${esc(c.id)}" aria-label="Remove ${esc(c.en)}">Remove</button></div>`).join('');
- const hid=BUILTIN.filter(b=>!b.retired&&(st.hiddenB||[]).includes(b.id));
- $('hiddenCard').hidden=!hid.length;
- $('hiddenList').innerHTML=hid.map(c=>`<div class="li"><div class="t"><span dir="rtl" lang="ar">${esc(c.ar)}</span><b>${esc(c.en)}</b></div><button class="x" data-restore="${esc(c.id)}" aria-label="Add back ${esc(c.en)}">+ Add</button></div>`).join('');
 }
 $('pals').addEventListener('click',e=>{const b=e.target.closest('.pal');if(!b)return;st.pal=b.dataset.p;applyPal();save();renderManage()});
-$('chimeOn').addEventListener('change',e=>{st.chime=e.target.checked;save();renderManage();if(st.chime)chime()});
+$('chimeOn').addEventListener('click',()=>{st.chime=st.chime===false;save();renderManage();if(st.chime)chime()});
 let chT=0;
-$('chimeVol').addEventListener('input',e=>{st.chimeVol=+e.target.value;$('chimeVolOut').textContent=st.chimeVol+'%';const n=Date.now();if(n-chT>700){chT=n;chime()}});
+$('chimeVol').addEventListener('input',e=>{st.chimeVol=+e.target.value;$('chimeVolOut').innerHTML=lvl(st.chimeVol);const n=Date.now();if(n-chT>700){chT=n;chime()}});
 $('chimeVol').addEventListener('change',()=>{save();chime()});
-$('palShow').addEventListener('click',e=>{const b=e.currentTarget,open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);$('pals').hidden=!open});
-$('popOn').addEventListener('change',e=>{st.pop=e.target.checked;save()});
-$('sndTest').addEventListener('click',()=>{chime()});
-$('clickOn').addEventListener('change',e=>{st.click=e.target.checked;save();renderManage();if(st.click)tick()});
+/* smooth open/close for fold-out sections and inner panels */
+const lvl=v=>{const n=Math.max(1,Math.ceil(v/20));let h='<span class="lv" aria-label="Level '+n+' of 5">';for(let i=1;i<=5;i++)h+=`<i style="height:${4+i*3}px"${i<=n?' class="f"':''}></i>`;return h+'</span>'};
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function slide(el,open){
+ if(!el)return;
+ const inner=el.firstElementChild;
+ (el._an||[]).forEach(x=>{try{x.cancel()}catch(e){}});el._an=[];
+ const clear=()=>{el.style.height='';el.style.overflow='';if(inner){inner.style.opacity='';inner.style.transform=''}};
+ if(RM()||!el.animate){clear();el.hidden=!open;return}
+ if(open){
+  if(!el.hidden&&!el._closing)return;el._closing=false;
+  /* start fully collapsed and invisible BEFORE showing, so Safari never paints a full-height first frame */
+  el.style.height='0px';el.style.overflow='hidden';if(inner){inner.style.opacity='0';inner.style.transform='translateY(-12px)'}
+  el.hidden=false;
+  const h=el.scrollHeight;
+  requestAnimationFrame(()=>{
+   const a=el.animate([{height:'0px'},{height:h+'px'}],{duration:560,easing:'cubic-bezier(.22,.9,.24,1)',fill:'forwards'});
+   el._an=[a];
+   if(inner)el._an.push(inner.animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,delay:120,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'}));
+   a.onfinish=()=>{if(el._closing)return;(el._an||[]).forEach(x=>{try{x.cancel()}catch(e){}});el._an=[];clear()};
+  });
+ }else{
+  if(el.hidden)return;el._closing=true;
+  const h=el.offsetHeight;clear();el.style.overflow='hidden';
+  if(inner)el._an.push(inner.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-8px)'}],{duration:240,easing:'ease-in',fill:'forwards'}));
+  const a=el.animate([{height:h+'px'},{height:'0px'}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+  el._an.push(a);
+  a.onfinish=()=>{if(!el._closing)return;el._closing=false;el.hidden=true;(el._an||[]).forEach(x=>{try{x.cancel()}catch(e){}});el._an=[];clear()};
+ }
+}
+function setSec(card,open){const h=card.querySelector('.mh'),b=card.querySelector('.mb');if((h.getAttribute('aria-expanded')==='true')===open)return;
+ h.setAttribute('aria-expanded',open);card.classList.toggle('open',open);slide(b,open)}
+$('addHead').addEventListener('click',()=>{const o=$('addWrap').hidden;slide($('addWrap'),o);$('addHead').setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('fEn').focus({preventScroll:true}),300)});
+document.querySelectorAll('#v-manage .mh,#v-history .mh').forEach(h=>h.addEventListener('click',()=>setSec(h.closest('.mc'),h.getAttribute('aria-expanded')!=='true')));
+$('vTap').addEventListener('click',()=>{st.vTap=st.vTap===false;save();renderManage();if(st.vTap)buzz(15)});
+$('vDone').addEventListener('click',()=>{st.vDone=st.vDone===false;save();renderManage();if(st.vDone)buzz([60,60,180])});
+$('clickOn').addEventListener('click',()=>{st.click=st.click===false;save();renderManage();if(st.click)tick()});
 let volT=0;
-$('clickVol').addEventListener('input',e=>{st.clickVol=+e.target.value;$('clickVolOut').textContent=st.clickVol+'%';const n=Date.now();if(n-volT>140){volT=n;tick()}});
+$('clickVol').addEventListener('input',e=>{st.clickVol=+e.target.value;$('clickVolOut').innerHTML=lvl(st.clickVol);const n=Date.now();if(n-volT>140){volT=n;tick()}});
 $('clickVol').addEventListener('change',()=>{save();tick()});
 $('chimes').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.chimeType=b.dataset.c;chime(b.dataset.c);save();renderManage()});
 $('addForm').addEventListener('submit',e=>{e.preventDefault();const en=$('fEn').value.trim();if(!en)return;
  const t=Math.max(0,Math.min(100000,parseInt($('fT').value,10)||0));
  const c={id:'c'+Date.now().toString(36),en,ar:$('fAr').value.trim(),t};st.custom.push(c);st.data[c.id]={n:0,r:0,t};st.cur=c.id;
- e.target.reset();save();renderManage();toast(`Added ${en}`)});
+ e.target.reset();$('fAr').style.height='';save();renderManage();toast(`Added ${en}`)});
 /* drag to reorder dhikr tabs (touch + mouse), or arrow keys on the handle */
 let dragT=null;
 function saveOrder(){st.order=[...document.querySelectorAll('#tabList .li')].map(r=>r.dataset.id);save()}
@@ -1034,8 +1170,6 @@ $('tabList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');
  const isB=BUILTIN.some(x=>x.id===c.id);
  const msg=isB?`Remove ${c.en} from your tabs? You can add it back anytime.`:`Remove ${c.en}? Its past history stays.`;
  ask(msg,()=>{if(isB){st.hiddenB=(st.hiddenB||[]).concat(c.id)}else c.del=true;save();renderManage()})});
-$('hiddenList').addEventListener('click',e=>{const b=e.target.closest('[data-restore]');if(!b)return;
- st.hiddenB=(st.hiddenB||[]).filter(x=>x!==b.dataset.restore);save();renderManage();toast(`Added ${find(b.dataset.restore).en} back`)});
 
 /* ---------- routing ---------- */
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
@@ -1043,7 +1177,7 @@ function route(){if(typeof closeRoundPop==='function'&&popOpen)closeRoundPop();i
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='counter'){renderCounter();setTimeout(showSel,60)}if(v==='goals')renderGoals();if(v==='history')renderHistory();if(v==='manage'){renderManage();renderAutoBk()}window.scrollTo(0,0);
- if(v==='manage'&&goAdd){goAdd=false;setTimeout(()=>{try{$('addHead').scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}$('fEn').focus({preventScroll:true})},80)}}
+ if(v==='manage'&&goAdd){goAdd=false;$('addWrap').hidden=false;$('addHead').setAttribute('aria-expanded',true);setSec($('mc-tabs'),true);setTimeout(()=>{try{$('addHead').scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}$('fEn').focus({preventScroll:true})},520)}}
 function renderAll(){applyPal();route();renderSync()}
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&e.target===document.body&&$('v-counter').classList.contains('on')){e.preventDefault();inc()}});
